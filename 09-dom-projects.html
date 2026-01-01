@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>DOM Projects</title>
+  <style>
+    body {
+      font-family: Arial;
+    }
+
+    .css-subscribe-button {
+      color: white;
+      background-color: rgb(31, 30, 30);
+      padding: 10px 10px;
+      border-radius: 17px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .is-subscribed {
+      background-color: lightgray;
+      color: black;
+    }
+
+    .css-cost-input {
+      padding: 10px;
+      font-size: small;
+    }
+
+    .css-calculate-button {
+      background-color: green;
+      color: white;
+      border: none;
+      padding: 11px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <p>YouTube Subscribe Button</p>
+
+  <button class="js-subscribe-button css-subscribe-button" onclick="
+    subscribe();
+    ">Subscribe
+  </button>
+
+  <p>Amazon Shipping Calculator</p>
+
+  <p>Orders under $40 = +$10 shipping.</p>
+
+  <p>Orders over $40 = FREE shipping.</p>
+
+  <input class="js-cost-input css-cost-input" placeholder="Cost of Order" onkeydown=" handleCostKeydown(event);">
+
+  <button class="js-calculate-button css-calculate-button" onclick="calculate();">Calculate
+  </button>
+
+  <p class="js-total-cost"></p>
+
+  <button onclick="heads();">heads</button>
+
+  <button onclick="tails();">tails</button>
+
+  <p class="js-output1"></p>
+
+  <input class="js-input" placeholder="Enter your Name" onkeydown="keydownEventHandler();">
+
+  <button onclick="submit();">Submit</button>
+
+  <p class="js-output"></p>
+
+  <script>
+
+    function submit() {
+      const inputValue = document.querySelector('.js-input');
+      const value = inputValue.value;
+
+      document.querySelector('.js-output').innerText = `You wrote: ${value}`;
+    }
+
+    function keydownEventHandler() {
+      if (event.key === "Enter") {
+        submit();
+      }
+    }
+
+    function heads() {
+      document.querySelector('.js-output1').innerHTML = "Chosses heads";
+    }
+
+    function tails() {
+      document.querySelector('.js-output1').innerHTML = "Chosses tails";
+    }
+
+    function handleCostKeydown(event) {
+      if (event.key === 'Enter') {
+        calculate();
+      }
+    }
+
+    function calculate() {
+      const inputElement = document.querySelector('.js-cost-input');
+
+      let cost = Number(inputElement.value);
+
+      if (cost > 40) {
+        cost = cost;
+      } else {
+        cost += 10;
+      }
+
+      document.querySelector('.js-total-cost')
+        .innerText = `Total Cost: $${cost}`;
+    }
+
+    function subscribe() {
+      const buttonElement = document.querySelector('.js-subscribe-button');
+
+      if (buttonElement.innerText === 'Subscribe') {
+        buttonElement.innerText = 'Subscribed';
+        buttonElement.classList.add('is-subscribed');
+
+      } else {
+        buttonElement.innerText = 'Subscribe';
+        buttonElement.classList.remove('is-subscribed');
+      }
+    }
+
+  </script>
+</body>
+
+</html>

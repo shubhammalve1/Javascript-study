@@ -1,0 +1,88 @@
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+
+
+    <title>
+        Amazon Shipping Calculator
+    </title>
+
+    <style>
+        .css-calculate-button {
+            background-color: #0a0000b4;
+            color: white;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            padding: 9px;
+            font-size: 13px;
+        }
+
+        .css-calculate-button:hover {
+            background-color: white;
+            color: #0a0000c4;
+            border: 5px;
+            border-color: #0a0000c4;
+        }
+
+        .css-cost-input {
+            font-size: 15px;
+            padding: 7px;
+        }
+
+
+    </style>
+
+<body>
+    <p>Amazon Shipping Calculator</p>
+
+
+    <input placeholder="Cost of order" class="js-cost-input css-cost-input" onkeydown=" handleCostKeydown(event)
+    ">
+
+    <button class="css-calculate-button js-calculate-button" onclick="
+
+     calculateTotal();
+
+    ">
+        Calculate
+    </button>
+
+    <p class="js-total-cost"></p>
+
+    <script>
+
+        //window.document
+        //window.console.log('window');
+        //window.alert('Hey');
+
+        function handleCostKeydown(event) {
+            //console.log(event.key);
+
+            if (event.key === 'Enter') {
+                calculateTotal();
+            }
+        }
+
+        function calculateTotal() {
+            const inputElement = document.querySelector('.js-cost-input');
+            //here inputElement is a string, so we need to change as a Number
+            let cost = Number(inputElement.value);
+
+            if (cost < 40) {
+                cost += 10;
+            }
+
+            document.querySelector('.js-total-cost')
+                .innerHTML = `$${cost}`;
+        }
+
+    </script>
+</body>
+
+
+</head>
+
+</html> 
+ -->
